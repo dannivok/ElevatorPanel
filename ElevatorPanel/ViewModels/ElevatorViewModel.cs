@@ -17,6 +17,7 @@ namespace ElevatorPanel.ViewModels
             {
                 _currentFloor = value;
                 OnPropertyChanged(nameof(FloorName));
+                OnPropertyChanged(nameof(StatusText));
             }
         }
 
@@ -29,6 +30,7 @@ namespace ElevatorPanel.ViewModels
             {
                 _message = value;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(StatusText));
             }
         }
 
@@ -95,6 +97,8 @@ namespace ElevatorPanel.ViewModels
             {
                 _door = value;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(StatusText));
+
             }
         }
 
@@ -145,6 +149,7 @@ namespace ElevatorPanel.ViewModels
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(TotalWeight));
                 OnPropertyChanged(nameof(IsOverloaded));
+                OnPropertyChanged(nameof(StatusText));
             }
         }
         
@@ -206,18 +211,41 @@ namespace ElevatorPanel.ViewModels
                 _isServiceMode = value;
                 OnPropertyChanged();
                 Message = string.Empty;
+                OnPropertyChanged(nameof(StatusText));
             }
         }
 
-        /* 10. feladat: Szerviz üzemmód
-• Az ElevatorViewModel osztályban hozz létre 1 privát változót: _isServiceMode (bool,
-kezdőértéke false). Hozz létre 1 publikus property-t: IsServiceMode. A get blokk adja vissza a
-privát megfelelőt, a set blokk a privát változónak állítja be az értéket, meghívja az
-OnPropertyChanged() metódust, majd üres szövegre állítja a Message-et
-• Az ablak jobb oldalán, a „Passenger out” gomb alá tegyél egy „Service mode” feliratú CheckBox-ot,
-és az IsChecked értékét kösd az IsServiceMode-hoz
-
-• Bővítsd az IsReadyToMove() metódust: szerviz üzemmódban a Message legyen „The elevator is
-out of service.”, és adjon vissza false-t. Ezt vizsgálja legelőször */
+        public string StatusText
+        {
+            get
+            {
+                if (IsServiceMode)
+                {
+                    return "Out of service";
+                }
+                else if (IsOverloaded)
+                {
+                    return "Overloaded";
+                }
+                else if (Door == DoorState.DoorStateEnum.Open)
+                {
+                    return "Door open";
+                }
+                else
+                {
+                    return $"Ready: {FloorName}";
+                }
+            }
+        }
+        /* 11. feladat: Állapotsor
+• Hozz létre az ElevatorViewModel osztályban egy publikus string property-t StatusText néven,
+privát változó nélkül, csak get blokkal. Ebben a sorrendben az első igaz eset szövegét adja vissza:
+szerviz üzemmódban „Out of service”, túlterhelt liftnél „Overloaded”, nyitott ajtónál „Door open”.
+Ha egyik sem igaz, a FloorName alapján „Ready: Floor 3” alakú szöveget adjon vissza
+• Az ablak bal oldalán legfelül, az emelet neve fölött jelenjen meg az állapotsor: egy új TextBlock,
+amely a StatusText-hez kötődik
+• Keresd meg az összes olyan, set blokkal is rendelkező property-t, amelynek a változása
+megváltoztathatja a StatusText szövegét, és a set blokkjukban jelezd a StatusText változását is
+A rész végén commitold a változtatásokat. */
     }
 }

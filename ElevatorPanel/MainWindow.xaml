@@ -25,6 +25,7 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0">
+            <TextBlock Text="{Binding StatusText}"/>
             <TextBlock Text="{Binding FloorName}"/>
             <TextBlock Text="{Binding Message}"/>
             <TextBlock Text="{Binding Door, StringFormat='Door: {0}'}"/>
