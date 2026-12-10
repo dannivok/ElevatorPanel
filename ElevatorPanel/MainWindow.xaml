@@ -41,6 +41,7 @@
             <Button Content="Close" Command="{Binding CloseDoorCommand}"/>
             <Button Content="Passenger in" Command="{Binding PassengerInCommand}"/>
             <Button Content="Passenger out" Command="{Binding PassengerOutCommand}"/>
+            <CheckBox Content="Overload" IsChecked="{Binding IsOverloaded}"/>
         </StackPanel>
     </Grid>
 </Window>

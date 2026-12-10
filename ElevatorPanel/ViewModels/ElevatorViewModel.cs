@@ -114,7 +114,12 @@ namespace ElevatorPanel.ViewModels
 
         private bool IsReadyToMove()
         {
-            if (IsOverloaded)
+            if (IsServiceMode)
+            {
+                Message = "The elevator is out of service.";
+                return false;
+            }
+            else if (IsOverloaded)
             {
                 Message = "The elevator is overloaded.";
                 return false;
@@ -125,6 +130,7 @@ namespace ElevatorPanel.ViewModels
                 return false;
             }
             
+
             return true;
         }
 
@@ -191,14 +197,27 @@ namespace ElevatorPanel.ViewModels
             }
         }
 
-        /* 9. feladat: Túlterhelés
-• Bővítsd az IsReadyToMove() metódust: ha a lift túlterhelt, a Message legyen „The elevator is
-overloaded.”, és adjon vissza false-t. Ezt még az ajtó előtt vizsgálja
-• Hozz létre egy publikus string property-t WeightColor néven, privát változó nélkül, csak get
-blokkal. Túlterhelt liftnél a „Red”, különben a „Black” szöveget adja vissza
-• A súlyt mutató TextBlock Foreground értékét kösd a WeightColor-hoz, és oldd meg, hogy a szín
-is frissüljön, amikor az utasok száma változik
-• Teszteld: 6 utasnál a súly pirosra vált, és a lift csukott ajtóval sem indul el
-A rész végén commitold a változtatásokat. */
+        private bool _isServiceMode = false;
+        public bool IsServiceMode
+        {
+            get { return _isServiceMode; }
+            set
+            {
+                _isServiceMode = value;
+                OnPropertyChanged();
+                Message = string.Empty;
+            }
+        }
+
+        /* 10. feladat: Szerviz üzemmód
+• Az ElevatorViewModel osztályban hozz létre 1 privát változót: _isServiceMode (bool,
+kezdőértéke false). Hozz létre 1 publikus property-t: IsServiceMode. A get blokk adja vissza a
+privát megfelelőt, a set blokk a privát változónak állítja be az értéket, meghívja az
+OnPropertyChanged() metódust, majd üres szövegre állítja a Message-et
+• Az ablak jobb oldalán, a „Passenger out” gomb alá tegyél egy „Service mode” feliratú CheckBox-ot,
+és az IsChecked értékét kösd az IsServiceMode-hoz
+
+• Bővítsd az IsReadyToMove() metódust: szerviz üzemmódban a Message legyen „The elevator is
+out of service.”, és adjon vissza false-t. Ezt vizsgálja legelőször */
     }
 }
