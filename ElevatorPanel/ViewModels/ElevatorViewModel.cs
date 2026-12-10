@@ -80,13 +80,32 @@ namespace ElevatorPanel.ViewModels
 
         }
 
-        /* 4. feladat: Az emelet neve
-• Hozz létre az ElevatorViewModel osztályban egy publikus string property-t FloorName néven,
-privát változó nélkül, csak get blokkal. A 0. emeleten „Ground floor”, az 5. emeleten „Top floor”, a
-többin az emelet számával „Floor 1”, „Floor 2” alakú szöveget adjon vissza
-• Az ablak bal oldalán a CurrentFloor helyett mostantól a FloorName jelenjen meg
-• A FloorName-nek nincs set blokkja, ezért nem tud szólni a saját változásáról. Oldd meg, hogy az
-emelet neve minden emeletváltáskor frissüljön az ablakban
-A rész végén commitold a változtatásokat. */
+        private DoorState.DoorStateEnum _door = DoorState.DoorStateEnum.Closed;
+
+        public DoorState.DoorStateEnum Door
+        {
+            get { return _door; }
+            set
+            {
+                _door = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public void OpenDoor()
+        {
+            Door = DoorState.DoorStateEnum.Open;
+            Message = string.Empty;
+        }
+
+        public void CloseDoor()
+        {
+            Door = DoorState.DoorStateEnum.Closed;
+            Message = string.Empty;
+        }
+        public RelayCommand OpenDoorCommand { get{ return new RelayCommand(OpenDoor); } }
+        public RelayCommand CloseDoorCommand { get { return new RelayCommand(CloseDoor); } }
+
+
     }
 }
