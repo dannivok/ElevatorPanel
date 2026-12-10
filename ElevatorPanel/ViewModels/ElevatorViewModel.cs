@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using CommunityToolkit.Mvvm.Input;
 
 namespace ElevatorPanel.ViewModels
 {
@@ -29,21 +30,54 @@ namespace ElevatorPanel.ViewModels
             }
         }
 
-        /* 2. feladat: Az ElevatorViewModel váza
-• Készítsd el a ViewModels mappába az ElevatorViewModel.cs fájlt, benne a publikus
-ElevatorViewModel osztályt, amely a ViewModelBase-ből származik
-• Hozz létre 2 privát változót: _currentFloor (int, kezdőértéke 0) és _message (string,
-kezdőértéke üres szöveg). Hozz létre 2 publikus property-t: CurrentFloor és Message. A get blokk
-adja vissza a privát megfelelőt, a set blokk a privát változónak állítja be az értéket, majd meghívja
-az OnPropertyChanged() metódust
-• Az App.xaml-ből töröld a StartupUri beállítást. Az App.xaml.cs-be kerüljön be a using
-ElevatorPanel.ViewModels; sor, majd az App osztályban írd felül az OnStartup metódust:
-protected override void OnStartup(StartupEventArgs e). A metódus hívja meg a
-base.OnStartup(e) metódust, hozzon létre egy MainWindow ablakot, a DataContext-je legyen
-egy új ElevatorViewModel, végül jelenítse meg az ablakot a Show() metódussal
-• A MainWindow.xaml-ben oszd két oszlopra a Grid-et, és tegyél mindkét oszlopba egy StackPanel-
-t. A bal oldalon jelennek meg a lift adatai, a jobb oldalon lesznek a gombok
-• Tegyél az ablak bal oldalára két TextBlock-ot egymás alá: a felső a CurrentFloor-t, az alsó a
-Message-et jelenítse meg. Az üzenet mindig legalul marad, a későbbi szövegek fölé kerülnek */
+        public void MoveUp()
+        {
+            if (CurrentFloor < 5)
+            {
+                CurrentFloor++;
+                Message = string.Empty;
+            }
+            else
+            {
+                Message = "This is the top floor.";
+            }
+        }
+
+        public void MoveDown()
+        {
+            if (CurrentFloor > 0)
+            {
+                CurrentFloor--;
+                Message = string.Empty;
+            }
+            else
+            {
+                Message = "This is the ground floor.";
+            }
+        }
+
+        public RelayCommand UpCommand { get; }
+        public RelayCommand DownCommand { get; }
+
+        public ElevatorViewModel()
+        {
+            UpCommand = new RelayCommand(MoveUp);
+            DownCommand = new RelayCommand(MoveDown);
+        }
+
+        /* 3. feladat: Fel és le
+    • Készíts az ElevatorViewModel osztályban egy publikus void MoveUp() metódust: ha a
+    CurrentFloor kisebb 5-nél, nőjön 1-gyel, és a Message legyen üres szöveg. Különben a Message
+    legyen „This is the top floor.”
+    • Hozd létre a publikus void MoveDown() metódust: ha a CurrentFloor nagyobb 0-nál, csökkenjen
+    1-gyel, és a Message legyen üres szöveg. Különben a Message legyen „This is the ground floor.”.
+    Mindkét metódus a property-ket módosítsa, ne a privát változókat, különben a felület nem frissül
+    • Telepítsd a CommunityToolkit.Mvvm NuGet csomagot (a szükséges using:
+    CommunityToolkit.Mvvm.Input). Hozz létre 2 publikus, csak get blokkos RelayCommand property-
+
+    t: UpCommand és DownCommand. Készíts publikus konstruktort, amely létrehozza őket: az UpCommand
+    a MoveUp(), a DownCommand a MoveDown() metódust hívja
+    • Tegyél az ablak jobb oldalára két gombot egymás alá: az „Up” gombot kösd az UpCommand-hoz, a
+    „Down” gombot a DownCommand-hoz */
     }
 }

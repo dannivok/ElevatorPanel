@@ -16,7 +16,8 @@
             <TextBlock Text="{Binding CurrentFloor}"/>
             <TextBlock Text="{Binding Message}"/>
         </StackPanel>
-
+            <Button Content="Up" Command="{Binding UpCommand}"/>
+            <Button Content="Down" Command="{Binding DownCommand}"/>
         <StackPanel Grid.Column="1">
 
         </StackPanel>
