@@ -36,7 +36,12 @@ namespace ElevatorPanel.ViewModels
 
         public void MoveUp()
         {
-            if (CurrentFloor < 5 && IsReadyToMove())
+            if(!IsReadyToMove())
+            {
+                return;
+            }
+
+            if (CurrentFloor < 5 )
             {
                 TravelTo(CurrentFloor + 1);
             }
@@ -49,7 +54,12 @@ namespace ElevatorPanel.ViewModels
 
         public void MoveDown()
         {
-            if (CurrentFloor > 0 && IsReadyToMove())
+            if(!IsReadyToMove())
+            {
+                return;
+            }
+
+            if (CurrentFloor > 0)
             {
                 TravelTo(CurrentFloor - 1);
             }
@@ -64,15 +74,16 @@ namespace ElevatorPanel.ViewModels
 
         public ElevatorViewModel()
         {
-            UpCommand = new RelayCommand(MoveUp);
-            DownCommand = new RelayCommand(MoveDown);
-            OpenDoorCommand = new RelayCommand(OpenDoor);
-            CloseDoorCommand = new RelayCommand(CloseDoor);
-            PassengerInCommand = new RelayCommand(PassengerIn);
-            PassengerOutCommand = new RelayCommand(PassengerOut);
+            UpCommand = new RelayCommand(MoveUp, () => !IsServiceMode);
+            DownCommand = new RelayCommand(MoveDown, () => !IsServiceMode);
+            OpenDoorCommand = new RelayCommand(OpenDoor, () => !IsServiceMode);
+            CloseDoorCommand = new RelayCommand(CloseDoor, () => !IsServiceMode);
+            PassengerInCommand = new RelayCommand(PassengerIn, () => !IsServiceMode);
+            PassengerOutCommand = new RelayCommand(PassengerOut, () => !IsServiceMode);
+            GoToGroundCommand = new RelayCommand(() => GoToFloor(0), () => !IsServiceMode);
+            GoToTopCommand = new RelayCommand(() => GoToFloor(5), () => !IsServiceMode);
+
             ResetServiceCommand = new RelayCommand(ResetService);
-            GoToGroundCommand = new RelayCommand(() => GoToFloor(0));
-            GoToTopCommand = new RelayCommand(() => GoToFloor(5));
         }
 
         public string FloorName

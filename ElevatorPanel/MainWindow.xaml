@@ -27,12 +27,13 @@
         <StackPanel Grid.Column="0">
             <TextBlock Text="{Binding StatusText}"/>
             <TextBlock Text="{Binding FloorName}"/>
-            <TextBlock Text="{Binding Message}"/>
             <TextBlock Text="{Binding Door, StringFormat='Door: {0}'}"/>
             <TextBlock Text="{Binding PassengerCount, StringFormat='Passengers: {0}'}"/>
             <TextBlock Text="{Binding TotalWeight, StringFormat='Weight: {0} kg'}"/>
             <TextBlock Text="{Binding FloorsTraveled, StringFormat='Floors traveled: {0}'}"/>
             <TextBlock Text="{Binding IsOverloaded, StringFormat='Overloaded: {0}'}"/>
+            
+            <TextBlock Text="{Binding Message}"/>
             
         </StackPanel>
             
