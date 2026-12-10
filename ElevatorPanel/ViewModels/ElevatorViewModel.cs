@@ -38,8 +38,7 @@ namespace ElevatorPanel.ViewModels
         {
             if (CurrentFloor < 5 && IsReadyToMove())
             {
-                CurrentFloor++;
-                Message = string.Empty;
+                TravelTo(CurrentFloor + 1);
             }
             else
             {
@@ -47,12 +46,12 @@ namespace ElevatorPanel.ViewModels
             }
         }
 
+
         public void MoveDown()
         {
             if (CurrentFloor > 0 && IsReadyToMove())
             {
-                CurrentFloor--;
-                Message = string.Empty;
+                TravelTo(CurrentFloor - 1);
             }
             else
             {
@@ -237,15 +236,38 @@ namespace ElevatorPanel.ViewModels
                 }
             }
         }
-        /* 11. feladat: Állapotsor
-• Hozz létre az ElevatorViewModel osztályban egy publikus string property-t StatusText néven,
-privát változó nélkül, csak get blokkal. Ebben a sorrendben az első igaz eset szövegét adja vissza:
-szerviz üzemmódban „Out of service”, túlterhelt liftnél „Overloaded”, nyitott ajtónál „Door open”.
-Ha egyik sem igaz, a FloorName alapján „Ready: Floor 3” alakú szöveget adjon vissza
-• Az ablak bal oldalán legfelül, az emelet neve fölött jelenjen meg az állapotsor: egy új TextBlock,
-amely a StatusText-hez kötődik
-• Keresd meg az összes olyan, set blokkal is rendelkező property-t, amelynek a változása
-megváltoztathatja a StatusText szövegét, és a set blokkjukban jelezd a StatusText változását is
-A rész végén commitold a változtatásokat. */
+
+        private int _floorsTraveled = 0;
+
+        public int FloorsTraveled
+        {
+            get { return _floorsTraveled; }
+            set
+            {
+                _floorsTraveled = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private void TravelTo(int floor)
+        {
+            FloorsTraveled += Math.Abs(floor - CurrentFloor);
+            CurrentFloor = floor;
+            Message = string.Empty;
+        }
+        /* 12. feladat: Emeletszámláló
+• Az ElevatorViewModel osztályban hozz létre 1 privát változót: _floorsTraveled (int,
+kezdőértéke 0). Hozz létre 1 publikus property-t: FloorsTraveled. A get blokk adja vissza a privát
+megfelelőt, a set blokk a privát változónak állítja be az értéket, majd meghívja az
+OnPropertyChanged() metódust
+• Az ablak bal oldalán, az összsúly alatt jelenjen meg a megtett emeletek száma „Floors traveled: 0”
+alakban. Ehhez egy új TextBlock-ot köss a FloorsTraveled-hez, a feliratot pedig StringFormat-
+tal add hozzá
+• Készíts egy privát void TravelTo(int floor) metódust. A FloorsTraveled nőjön annyival,
+ahány emeletet a lift a CurrentFloor-tól a floor-ig megtesz, pl. az 5. emeletről a 2. emeletre 3-
+mal. Ezután a CurrentFloor vegye fel a floor értékét. A Message legyen üres szöveg
+• Módosítsd a MoveUp() és a MoveDown() metódust: a CurrentFloor és a Message módosítása
+helyett hívják meg a TravelTo() metódust a következő emelet számával. A „This is the top floor.”
+és a „This is the ground floor.” üzenet megmarad */
     }
 }
