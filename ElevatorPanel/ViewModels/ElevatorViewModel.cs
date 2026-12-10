@@ -32,7 +32,7 @@ namespace ElevatorPanel.ViewModels
 
         public void MoveUp()
         {
-            if (CurrentFloor < 5)
+            if (CurrentFloor < 5 && IsReadyToMove())
             {
                 CurrentFloor++;
                 Message = string.Empty;
@@ -45,7 +45,7 @@ namespace ElevatorPanel.ViewModels
 
         public void MoveDown()
         {
-            if (CurrentFloor > 0)
+            if (CurrentFloor > 0 && IsReadyToMove())
             {
                 CurrentFloor--;
                 Message = string.Empty;
@@ -106,6 +106,21 @@ namespace ElevatorPanel.ViewModels
         public RelayCommand OpenDoorCommand { get{ return new RelayCommand(OpenDoor); } }
         public RelayCommand CloseDoorCommand { get { return new RelayCommand(CloseDoor); } }
 
+        private bool IsReadyToMove()
+        {
+            if (Door == DoorState.DoorStateEnum.Open)
+            {
+                Message = "Close the door first.";
+                return false;
+            }
+            return true;
+        }
 
+        /* • Készíts az ElevatorViewModel osztályban egy privát bool IsReadyToMove() metódust: ha az ajtó
+    nyitva van, a Message legyen „Close the door first.”, és adjon vissza false-t. Különben adjon vissza
+    true-t
+    • Módosítsd a MoveUp() és a MoveDown() metódust: mindkettő először az IsReadyToMove()
+    metódust hívja meg, és ha az false-t ad vissza, ne csináljon semmi mást
+    • Teszteld: nyitott ajtónál az „Up” gomb csak üzenetet jelenít meg, a lift nem indul el */
     }
 }
