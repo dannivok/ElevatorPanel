@@ -114,11 +114,17 @@ namespace ElevatorPanel.ViewModels
 
         private bool IsReadyToMove()
         {
-            if (Door == DoorState.DoorStateEnum.Open)
+            if (IsOverloaded)
+            {
+                Message = "The elevator is overloaded.";
+                return false;
+            }
+            else if (Door == DoorState.DoorStateEnum.Open)
             {
                 Message = "Close the door first.";
                 return false;
             }
+            
             return true;
         }
 
@@ -176,19 +182,23 @@ namespace ElevatorPanel.ViewModels
 
         public RelayCommand PassengerInCommand { get; }
         public RelayCommand PassengerOutCommand { get; }
-        /* 8. feladat: Be- és kiszállás
-• Készíts az ElevatorViewModel osztályban egy publikus void PassengerIn() metódust. Ha az ajtó
-csukva van, a Message legyen „Open the door first.”. Ha az ajtó nyitva van, de a lift túlterhelt, a
-Message legyen „The elevator is overloaded.”. Egyébként a PassengerCount nőjön 1-gyel, és a
-Message legyen üres szöveg
-• Hozd létre a publikus void PassengerOut() metódust. Ha az ajtó csukva van, a Message legyen
-„Open the door first.”. Ha az ajtó nyitva van, de nincs utas a liftben, a Message legyen „The
-elevator is empty.”. Egyébként a PassengerCount csökkenjen 1-gyel, és a Message legyen üres
-szöveg
-• Hozz létre 2 új, csak get blokkos RelayCommand property-t: PassengerInCommand és
-PassengerOutCommand. A konstruktorban hozd létre őket úgy, hogy az első a PassengerIn(), a
-második a PassengerOut() metódust hívja
-• Az ablak jobb oldalán, a „Close door” gomb alá tegyél egy „Passenger in” és egy „Passenger out”
-gombot, és kösd őket a két új parancshoz */
+
+        public string WeightColor
+        {
+            get
+            {
+                return IsOverloaded ? "Red" : "Black";
+            }
+        }
+
+        /* 9. feladat: Túlterhelés
+• Bővítsd az IsReadyToMove() metódust: ha a lift túlterhelt, a Message legyen „The elevator is
+overloaded.”, és adjon vissza false-t. Ezt még az ajtó előtt vizsgálja
+• Hozz létre egy publikus string property-t WeightColor néven, privát változó nélkül, csak get
+blokkal. Túlterhelt liftnél a „Red”, különben a „Black” szöveget adja vissza
+• A súlyt mutató TextBlock Foreground értékét kösd a WeightColor-hoz, és oldd meg, hogy a szín
+is frissüljön, amikor az utasok száma változik
+• Teszteld: 6 utasnál a súly pirosra vált, és a lift csukott ajtóval sem indul el
+A rész végén commitold a változtatásokat. */
     }
 }
