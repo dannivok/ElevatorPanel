@@ -70,6 +70,9 @@ namespace ElevatorPanel.ViewModels
             CloseDoorCommand = new RelayCommand(CloseDoor);
             PassengerInCommand = new RelayCommand(PassengerIn);
             PassengerOutCommand = new RelayCommand(PassengerOut);
+            ResetServiceCommand = new RelayCommand(ResetService);
+            GoToGroundCommand = new RelayCommand(() => GoToFloor(0));
+            GoToTopCommand = new RelayCommand(() => GoToFloor(5));
         }
 
         public string FloorName
@@ -254,20 +257,49 @@ namespace ElevatorPanel.ViewModels
             FloorsTraveled += Math.Abs(floor - CurrentFloor);
             CurrentFloor = floor;
             Message = string.Empty;
+            if(FloorsTraveled >= 20)
+            {
+                IsServiceMode = true;
+                Message = "Maintenance required.";
+            }
         }
-        /* 12. feladat: Emeletszámláló
-• Az ElevatorViewModel osztályban hozz létre 1 privát változót: _floorsTraveled (int,
-kezdőértéke 0). Hozz létre 1 publikus property-t: FloorsTraveled. A get blokk adja vissza a privát
-megfelelőt, a set blokk a privát változónak állítja be az értéket, majd meghívja az
-OnPropertyChanged() metódust
-• Az ablak bal oldalán, az összsúly alatt jelenjen meg a megtett emeletek száma „Floors traveled: 0”
-alakban. Ehhez egy új TextBlock-ot köss a FloorsTraveled-hez, a feliratot pedig StringFormat-
-tal add hozzá
-• Készíts egy privát void TravelTo(int floor) metódust. A FloorsTraveled nőjön annyival,
-ahány emeletet a lift a CurrentFloor-tól a floor-ig megtesz, pl. az 5. emeletről a 2. emeletre 3-
-mal. Ezután a CurrentFloor vegye fel a floor értékét. A Message legyen üres szöveg
-• Módosítsd a MoveUp() és a MoveDown() metódust: a CurrentFloor és a Message módosítása
-helyett hívják meg a TravelTo() metódust a következő emelet számával. A „This is the top floor.”
-és a „This is the ground floor.” üzenet megmarad */
+
+        public void ResetService()
+        {
+            FloorsTraveled = 0;
+            IsServiceMode = false;
+        }
+
+        public RelayCommand ResetServiceCommand { get; }
+
+        public void GoToFloor(int floor)
+        {
+            if (!IsReadyToMove())
+            {
+                return;
+            }
+            if (CurrentFloor == floor)
+            {
+                Message = "The elevator is already on this floor.";
+                return;
+            }
+            TravelTo(floor);
+        }
+
+        public RelayCommand GoToGroundCommand { get; }
+        public RelayCommand GoToTopCommand { get; }
+
+        /* 14. feladat: Expressz gombok
+• Készíts az ElevatorViewModel osztályban egy publikus void GoToFloor(int floor) metódust:
+először az IsReadyToMove() metódust hívja meg, és ha az false-t ad vissza, ne csináljon semmi
+mást. Ha a lift már a megadott emeleten van, a Message legyen „The elevator is already on this
+floor.”. Egyébként hívja meg a TravelTo() metódust
+
+• Hozz létre 2 új, csak get blokkos RelayCommand property-t: GoToGroundCommand és
+GoToTopCommand. A konstruktorban lambdával hozd létre őket: az első a 0., a második az 5.
+emeletre küldi a liftet a GoToFloor() metódussal
+• Az ablak jobb oldalán, a „Reset service” gomb alá tegyél egy „Ground floor” és egy „Top floor”
+gombot. Az elsőt a GoToGroundCommand-hoz, a másodikat a GoToTopCommand-hoz kösd
+A rész végén commitold a változtatásokat. */
     }
 }

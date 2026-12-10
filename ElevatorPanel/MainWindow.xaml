@@ -44,7 +44,11 @@
             <Button Content="Close" Command="{Binding CloseDoorCommand}"/>
             <Button Content="Passenger in" Command="{Binding PassengerInCommand}"/>
             <Button Content="Passenger out" Command="{Binding PassengerOutCommand}"/>
-            <CheckBox Content="Overload" IsChecked="{Binding IsOverloaded}"/>
+           
+            <Button Content="Reset service" Command="{Binding ResetServiceCommand}"/>
+            <Button Content="Ground floor" Command="{Binding GoToGroundCommand}"/>
+            <Button Content="Top floor" Command="{Binding GoToTopCommand}"/>    
+            <CheckBox Content="Service mode" IsChecked="{Binding IsServiceMode}"/>
         </StackPanel>
     </Grid>
 </Window>
