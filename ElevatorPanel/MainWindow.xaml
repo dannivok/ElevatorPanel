@@ -13,7 +13,7 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0">
-            <TextBlock Text="{Binding CurrentFloor}"/>
+            <TextBlock Text="{Binding FloorName}"/>
             <TextBlock Text="{Binding Message}"/>
         </StackPanel>
             <Button Content="Up" Command="{Binding UpCommand}"/>

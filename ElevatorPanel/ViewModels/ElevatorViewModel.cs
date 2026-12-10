@@ -16,7 +16,7 @@ namespace ElevatorPanel.ViewModels
             set
             {
                 _currentFloor = value;
-                OnPropertyChanged();
+                OnPropertyChanged(nameof(FloorName));
             }
         }
 
@@ -65,19 +65,28 @@ namespace ElevatorPanel.ViewModels
             DownCommand = new RelayCommand(MoveDown);
         }
 
-        /* 3. feladat: Fel és le
-    • Készíts az ElevatorViewModel osztályban egy publikus void MoveUp() metódust: ha a
-    CurrentFloor kisebb 5-nél, nőjön 1-gyel, és a Message legyen üres szöveg. Különben a Message
-    legyen „This is the top floor.”
-    • Hozd létre a publikus void MoveDown() metódust: ha a CurrentFloor nagyobb 0-nál, csökkenjen
-    1-gyel, és a Message legyen üres szöveg. Különben a Message legyen „This is the ground floor.”.
-    Mindkét metódus a property-ket módosítsa, ne a privát változókat, különben a felület nem frissül
-    • Telepítsd a CommunityToolkit.Mvvm NuGet csomagot (a szükséges using:
-    CommunityToolkit.Mvvm.Input). Hozz létre 2 publikus, csak get blokkos RelayCommand property-
+        public string FloorName
+        {
+            get
+            {
+                return CurrentFloor switch
+                {
+                    0 => "Ground floor",
+                    5 => "Top floor",
+                    _ => $"Floor {CurrentFloor}"
+                };
+                
+            }
 
-    t: UpCommand és DownCommand. Készíts publikus konstruktort, amely létrehozza őket: az UpCommand
-    a MoveUp(), a DownCommand a MoveDown() metódust hívja
-    • Tegyél az ablak jobb oldalára két gombot egymás alá: az „Up” gombot kösd az UpCommand-hoz, a
-    „Down” gombot a DownCommand-hoz */
+        }
+
+        /* 4. feladat: Az emelet neve
+• Hozz létre az ElevatorViewModel osztályban egy publikus string property-t FloorName néven,
+privát változó nélkül, csak get blokkal. A 0. emeleten „Ground floor”, az 5. emeleten „Top floor”, a
+többin az emelet számával „Floor 1”, „Floor 2” alakú szöveget adjon vissza
+• Az ablak bal oldalán a CurrentFloor helyett mostantól a FloorName jelenjen meg
+• A FloorName-nek nincs set blokkja, ezért nem tud szólni a saját változásáról. Oldd meg, hogy az
+emelet neve minden emeletváltáskor frissüljön az ablakban
+A rész végén commitold a változtatásokat. */
     }
 }
