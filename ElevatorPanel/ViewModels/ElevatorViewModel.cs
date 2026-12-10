@@ -20,6 +20,8 @@ namespace ElevatorPanel.ViewModels
             }
         }
 
+        
+
         public string Message
         {
             get { return _message; }
@@ -63,6 +65,10 @@ namespace ElevatorPanel.ViewModels
         {
             UpCommand = new RelayCommand(MoveUp);
             DownCommand = new RelayCommand(MoveDown);
+            OpenDoorCommand = new RelayCommand(OpenDoor);
+            CloseDoorCommand = new RelayCommand(CloseDoor);
+            PassengerInCommand = new RelayCommand(PassengerIn);
+            PassengerOutCommand = new RelayCommand(PassengerOut);
         }
 
         public string FloorName
@@ -103,8 +109,8 @@ namespace ElevatorPanel.ViewModels
             Door = DoorState.DoorStateEnum.Closed;
             Message = string.Empty;
         }
-        public RelayCommand OpenDoorCommand { get{ return new RelayCommand(OpenDoor); } }
-        public RelayCommand CloseDoorCommand { get { return new RelayCommand(CloseDoor); } }
+        public RelayCommand OpenDoorCommand { get; }
+        public RelayCommand CloseDoorCommand { get; }
 
         private bool IsReadyToMove()
         {
@@ -133,23 +139,56 @@ namespace ElevatorPanel.ViewModels
         public int TotalWeight { get { return PassengerCount * 75; } }
         public bool IsOverloaded { get { return TotalWeight > 400; } }
 
+        public void PassengerIn()
+        {
+            if (Door == DoorState.DoorStateEnum.Closed)
+            {
+                Message = "Open the door first.";
+            }
+            else if (IsOverloaded)
+            {
+                Message = "The elevator is overloaded.";
+            }
+            else
+            {
+                PassengerCount++;
+                Message = string.Empty;
+            }
+        }
+
+        public void PassengerOut()
+        {
+            if (Door == DoorState.DoorStateEnum.Closed)
+            {
+                Message = "Open the door first.";
+            }
+            else if (PassengerCount == 0)
+            {
+                Message = "The elevator is empty.";
+            }
+            else
+            {
+                PassengerCount--;
+                Message = string.Empty;
+            }
+        }
 
 
-        /*public int TotalWeight => PassengerCount * 75;
-
-        public bool IsOverloaded => TotalWeight > 400;*/
-
-        /* 7. feladat: Létszám és súly
-• Az ElevatorViewModel osztályban hozz létre 1 privát változót: _passengerCount (int,
-kezdőértéke 0). Hozz létre 1 publikus property-t: PassengerCount. A get blokk adja vissza a privát
-megfelelőt, a set blokk a privát változónak állítja be az értéket, majd meghívja az
-OnPropertyChanged() metódust
-• Hozz létre 2 publikus property-t privát változó nélkül, csak get blokkal. TotalWeight (int): az
-utasok száma szorozva 75-tel. IsOverloaded (bool): true, ha a TotalWeight nagyobb 400-nál,
-különben false
-• Az ablak bal oldalán, az ajtó állapota alatt jelenjen meg az utasok száma „Passengers: 0”, alatta
-pedig az összsúly „Weight: 0 kg” alakban. Az első TextBlock-ot a PassengerCount-hoz, a
-másodikat a TotalWeight-hez kösd, a feliratokat StringFormat-tal add hozzá
-• A PassengerCount set blokkja jelezze a TotalWeight változását is */
+        public RelayCommand PassengerInCommand { get; }
+        public RelayCommand PassengerOutCommand { get; }
+        /* 8. feladat: Be- és kiszállás
+• Készíts az ElevatorViewModel osztályban egy publikus void PassengerIn() metódust. Ha az ajtó
+csukva van, a Message legyen „Open the door first.”. Ha az ajtó nyitva van, de a lift túlterhelt, a
+Message legyen „The elevator is overloaded.”. Egyébként a PassengerCount nőjön 1-gyel, és a
+Message legyen üres szöveg
+• Hozd létre a publikus void PassengerOut() metódust. Ha az ajtó csukva van, a Message legyen
+„Open the door first.”. Ha az ajtó nyitva van, de nincs utas a liftben, a Message legyen „The
+elevator is empty.”. Egyébként a PassengerCount csökkenjen 1-gyel, és a Message legyen üres
+szöveg
+• Hozz létre 2 új, csak get blokkos RelayCommand property-t: PassengerInCommand és
+PassengerOutCommand. A konstruktorban hozd létre őket úgy, hogy az első a PassengerIn(), a
+második a PassengerOut() metódust hívja
+• Az ablak jobb oldalán, a „Close door” gomb alá tegyél egy „Passenger in” és egy „Passenger out”
+gombot, és kösd őket a két új parancshoz */
     }
 }

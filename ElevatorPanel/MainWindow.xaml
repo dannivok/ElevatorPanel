@@ -25,8 +25,10 @@
         <StackPanel Grid.Column="1">
             <Button Content="Up" Command="{Binding UpCommand}"/>
             <Button Content="Down" Command="{Binding DownCommand}"/>
-            <Button Content="Open" Command="{Binding OpenCommand}"/>
-            <Button Content="Close" Command="{Binding CloseCommand}"/>
-            </StackPanel>
+            <Button Content="Open" Command="{Binding OpenDoorCommand}"/>
+            <Button Content="Close" Command="{Binding CloseDoorCommand}"/>
+            <Button Content="Passenger in" Command="{Binding PassengerInCommand}"/>
+            <Button Content="Passenger out" Command="{Binding PassengerOutCommand}"/>
+        </StackPanel>
     </Grid>
 </Window>
