@@ -116,11 +116,40 @@ namespace ElevatorPanel.ViewModels
             return true;
         }
 
-        /* • Készíts az ElevatorViewModel osztályban egy privát bool IsReadyToMove() metódust: ha az ajtó
-    nyitva van, a Message legyen „Close the door first.”, és adjon vissza false-t. Különben adjon vissza
-    true-t
-    • Módosítsd a MoveUp() és a MoveDown() metódust: mindkettő először az IsReadyToMove()
-    metódust hívja meg, és ha az false-t ad vissza, ne csináljon semmi mást
-    • Teszteld: nyitott ajtónál az „Up” gomb csak üzenetet jelenít meg, a lift nem indul el */
+        private int _passengerCount = 0;
+
+        public int PassengerCount
+        {
+            get { return _passengerCount; }
+            set
+            {
+                _passengerCount = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(TotalWeight));
+                OnPropertyChanged(nameof(IsOverloaded));
+            }
+        }
+        
+        public int TotalWeight { get { return PassengerCount * 75; } }
+        public bool IsOverloaded { get { return TotalWeight > 400; } }
+
+
+
+        /*public int TotalWeight => PassengerCount * 75;
+
+        public bool IsOverloaded => TotalWeight > 400;*/
+
+        /* 7. feladat: Létszám és súly
+• Az ElevatorViewModel osztályban hozz létre 1 privát változót: _passengerCount (int,
+kezdőértéke 0). Hozz létre 1 publikus property-t: PassengerCount. A get blokk adja vissza a privát
+megfelelőt, a set blokk a privát változónak állítja be az értéket, majd meghívja az
+OnPropertyChanged() metódust
+• Hozz létre 2 publikus property-t privát változó nélkül, csak get blokkal. TotalWeight (int): az
+utasok száma szorozva 75-tel. IsOverloaded (bool): true, ha a TotalWeight nagyobb 400-nál,
+különben false
+• Az ablak bal oldalán, az ajtó állapota alatt jelenjen meg az utasok száma „Passengers: 0”, alatta
+pedig az összsúly „Weight: 0 kg” alakban. Az első TextBlock-ot a PassengerCount-hoz, a
+másodikat a TotalWeight-hez kösd, a feliratokat StringFormat-tal add hozzá
+• A PassengerCount set blokkja jelezze a TotalWeight változását is */
     }
 }
